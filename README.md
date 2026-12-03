@@ -1,156 +1,114 @@
-# VELORA — CAPACITY CONNECT 🌊⚡
-### Next-Generation AI-Driven Digital Capacity-Building & Skill Gap Ecosystem
+# VELORA — Capacity Connect
+### AI-Driven Digital Capacity-Building & Skill Gap Ecosystem
+
 **Smart India Hackathon 2026 (SIH 2026) • Problem Statement ID: SIH26075**  
 **Ministry / Organization:** Ministry of Earth Sciences (MoES) / India Meteorological Department (IMD)
 
 ---
 
-## 🌟 Executive Summary
+## Project Description
 
-**VELORA — Capacity Connect** is a complete, enterprise-grade, role-based digital learning and skill gap resolution ecosystem purpose-built for the **Ministry of Earth Sciences (MoES)** and its constituent organizations (**IMD, INCOIS, IITM, NCMRWF, NIOT**). 
+**VELORA — Capacity Connect** is a role-based digital learning, competency mapping, and skill gap resolution platform built for the **Ministry of Earth Sciences (MoES)** and its constituent institutes (**IMD, INCOIS, IITM, NCMRWF, NIOT**).
 
-The platform operationalizes the end-to-end capacity-building lifecycle:
-$$\text{PROFILE} \longrightarrow \text{ASSESS} \longrightarrow \text{ANALYZE} \longrightarrow \text{IDENTIFY SKILL GAP} \longrightarrow \text{RECOMMEND} \longrightarrow \text{LEARN} \longrightarrow \text{PRACTICE} \longrightarrow \text{REASSESS} \longrightarrow \text{CERTIFY}$$
+The platform automates the complete personnel capacity-building lifecycle:
 
----
-
-## ✅ Current Implementation Status (Updated 2026-09-10)
-
-VELORA has moved beyond the initial prototype and now includes a broader set of operational product capabilities that were implemented during the follow-up product-level buildout:
-
-- Role-aware personnel management for admins, including richer moderation states: `active`, `inactive`, `suspended`, and `flagged`
-- Trainer course editing workflow with module creation, lesson authoring, lesson editing, and lesson deletion
-- Course upload handling with persisted file records and course-level resource management
-- Expanded trainer and trainee profile editing, including role-specific profile metadata
-- Full assignment lifecycle support for trainers and trainees, including submission review and grading
-- Course detail and trainer portal enhancements aligned with the backend contract for role-based ownership and data display
-- Frontend and backend verification completed for the implemented feature set
-
-### Current Capability Snapshot
-
-| Area | Implemented Status |
-| :--- | :--- |
-| Trainer / Trainee Profile Editing | ✅ Supported |
-| Course Creation & Publishing | ✅ Supported |
-| Course Editing & Deletion | ✅ Supported |
-| Module Creation | ✅ Supported |
-| Lesson Creation | ✅ Supported |
-| Lesson Editing & Deletion | ✅ Supported |
-| Assignment CRUD & Review | ✅ Supported |
-| Assignment Grading | ✅ Supported |
-| Course Upload Management | ✅ Supported |
-| Admin Personnel Moderation | ✅ Supported |
-| Announcement / Messaging / Notes | ✅ Supported |
-
-### Known Follow-Up Opportunities
-
-The platform is functionally strong, but a few deeper enhancements remain natural next steps for product maturity:
-
-- Deeper module-level editing and reorder controls
-- More advanced admin moderation audit trails and reason logging
-- Expanded course and lesson archival workflows
-- Documentation polish for specific trainer/admin workflows
-
----
-
-## 🎯 Hackathon Judge Quick-Start Guide (One-Click Role Switching)
-
-The platform features an instant **Judge Demo Switcher** in the top navigation bar and on the landing page, allowing evaluators to experience all 3 user role portals with zero friction:
-
-| Role Portal | Demo Account | Quick Switch Action | Key Features to Test |
-| :--- | :--- | :--- | :--- |
-| 🎓 **Trainee Portal** | `trainee@velora.demo` | Click **"Trainee Portal (Arjun)"** | Competency Radar Chart, AI Skill Gap Alert, Micro-Lessons, Timed Assessment Engine, Personal Notebook |
-| 👨‍🏫 **Trainer Portal** | `trainer@velora.demo` | Click **"Trainer Portal (Dr. Rahul)"** | Micro-Course Builder, Trainee Progress Metrics, Live Classroom Hub, Question Bank |
-| 🏛️ **Admin Director** | `admin@velora.demo` | Click **"Admin Director Portal"** | Institutional Readiness Charts (Recharts), Directorate CSV Export, System Announcement Broadcast |
-
-*(Password for manual login on all demo accounts: `Demo@123`)*
-
----
-
-## 🚀 Architectural Overview & Key Capabilities
-
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                            VELORA FRONTEND (Vite + React 18)                 │
-│   • Dark GovTech Modern Aesthetic (Custom CSS System)                       │
-│   • Role-Aware Navigation (Trainee / Trainer / Admin)                      │
-│   • Interactive Recharts Data Visualization & Radar Matrix                   │
-│   • Responsive Glassmorphic Layout & Live Classroom Streaming UI            │
-└─────────────────────────────────────────────────────────────────────────────┘
-                                      │  REST API (JWT Bearer Token)
-                                      ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                         VELORA BACKEND ENGINE (Express + Node.js)           │
-│   • Automated Competency & Skill Gap Calculation Engine                     │
-│   • AI Rule-Based Course & Trainer Recommendation Engine                    │
-│   • Timed Assessment Scoring Engine (Auto-updates Trainee Scores)           │
-│   • Cryptographic Certificate Verification Registry                         │
-└─────────────────────────────────────────────────────────────────────────────┘
-                                      │  sql.js (WASM SQLite Driver)
-                                      ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                      PERSISTENT RELATIONAL DATABASE                         │
-│   • 30+ Interconnected Tables (Competencies, Gaps, Courses, Lessons,        │
-│     Assessments, Questions, Enrollments, Certificates, Notifications, etc.)  │
-└─────────────────────────────────────────────────────────────────────────────┘
+```text
+PROFILE ──▶ ASSESS ──▶ ANALYZE ──▶ IDENTIFY SKILL GAP ──▶ RECOMMEND ──▶ LEARN ──▶ PRACTICE ──▶ REASSESS ──▶ CERTIFY
 ```
 
-### Key Technical Innovations:
-1. **Dynamic Skill Gap Engine (`/api/skill-gaps/calculate`):** Automatically compares a scientist's current competency scores against MoES operational target benchmarks ($Gap = Target - Current$).
-2. **AI Recommendation Engine (`/api/recommendations/generate`):** Maps identified skill gaps to specific micro-learning courses and connects trainees directly with senior domain trainers.
-3. **Real-time Assessment Engine (`/api/assessments/:id/submit`):** Evaluates timed quizzes, calculates percentage accuracy, updates competency scores, and triggers skill gap recalculations on the fly.
-4. **Verifiable National Credentials (`/api/certificates/verify/:certId`):** Public cryptographic validation page ensuring tamper-evident certificate verification for MoES personnel files.
+By comparing personnel competency scores against MoES operational benchmarks, VELORA identifies skill deficits, recommends targeted micro-courses and senior domain trainers, tracks progress through live classrooms and assessments, and issues verifiable digital credentials.
 
 ---
 
-## 🛠️ Local Development & Setup Instructions
+## Technologies Used
+
+### Frontend
+- **Framework & Build Tool:** React 18, Vite 5
+- **Routing:** React Router DOM v6
+- **Data Visualization:** Recharts (Radar charts, bar charts, readiness analytics)
+- **Icons & Utilities:** Lucide React, date-fns
+- **Styling:** Custom CSS design system (responsive layout, glassmorphic dark UI)
+
+### Backend
+- **Runtime & Framework:** Node.js, Express.js
+- **Database:** SQLite via `sql.js` (WebAssembly SQLite driver with zero native build dependencies)
+- **Authentication & Security:** JSON Web Tokens (`jsonwebtoken`), `bcryptjs` password hashing
+- **File Uploads & Utilities:** `multer`, `uuid`, `dotenv`, `cors`
+
+---
+
+## Key Features
+
+### Role-Based Portals
+- **Trainee Portal:** Competency radar matrix, automated skill gap alerts, personalized course & trainer recommendations, interactive micro-lessons, timed assessments, personal study notes, bookmarks, and earned certificates.
+- **Trainer Portal:** Micro-course & module builder, lesson authoring/editing, resource file uploads, assignment creation and grading, question bank management, live classroom hosting with real-time chat and polls, and trainee progress tracking.
+- **Admin Director Portal:** Institutional readiness analytics across departments, CSV report exports, system-wide announcement broadcasts, and user personnel moderation (`active`, `inactive`, `suspended`, `flagged`).
+
+### Core Platform Engines
+1. **Dynamic Skill Gap Engine (`/api/skill-gaps`):** Calculates competency deficits ($Gap = Target - Current$) against domain benchmarks and assigns severity levels.
+2. **Recommendation Engine (`/api/recommendations`):** Maps identified skill gaps to relevant micro-courses and senior subject-matter trainers.
+3. **Timed Assessment Engine (`/api/assessments`):** Evaluates timed quizzes, computes scores, updates competency levels in real time, and triggers skill gap recalculations.
+4. **Live Classroom & Collaboration (`/api/live-classes`, `/api/messages`):** Supports live sessions with interactive polls, real-time chat, direct messaging, announcements, and notifications.
+5. **Verifiable Credentials (`/api/certificates`):** Generates unique certificate IDs with a public verification endpoint for tamper-evident credential validation.
+
+---
+
+## Project Structure
+
+```text
+SIH-main/
+├── backend/
+│   ├── config/          # Database initialization & connection wrapper
+│   ├── database/
+│   │   ├── schema/      # Database table setup scripts
+│   │   └── seed/        # Demo data seeding script (30+ tables)
+│   ├── middleware/      # JWT authentication & role authorization
+│   ├── routes/          # 20+ modular REST API route handlers
+│   └── server.js        # Express application entry point
+└── frontend/
+    ├── src/
+    │   ├── components/  # Reusable Navbar, Sidebar, Footer, and UI components
+    │   ├── context/     # AuthContext and ToastContext providers
+    │   ├── pages/       # Role dashboards, course builder, assessment & live class views
+    │   └── services/    # Centralized API client
+    └── vite.config.js   # Vite dev server & /api proxy configuration
+```
+
+---
+
+## Execution Instructions
 
 ### Prerequisites
-- Node.js (v18+ or v24+)
-- npm or yarn
+- **Node.js** (v18 or higher)
+- **npm**
 
-### 1. Backend Setup
+### 1. Start the Backend Server
+Open a terminal and run:
+
 ```bash
 cd backend
 npm install
-npm run seed     # Initializes WASM SQLite database & seeds 30+ tables with demo data
-npm start        # Starts Express server on http://localhost:5000
+npm run seed
+npm start
 ```
+- `npm run seed` initializes the SQLite database (`database/velora.sqlite`) and populates all tables with demo users, competencies, courses, and assessments.
+- The backend API server runs on **`http://localhost:5000`**.
 
-### 2. Frontend Setup
+### 2. Start the Frontend Application
+Open a second terminal and run:
+
 ```bash
 cd frontend
 npm install
-npm run dev      # Starts Vite dev server on http://localhost:3000
+npm run dev
 ```
-Open `http://localhost:3000` in your web browser to launch VELORA!
+- The Vite development server runs on **`http://localhost:3000`** and automatically proxies `/api` requests to port `5000`.
 
----
+### 3. Access the Application
+Open **`http://localhost:3000`** in your browser. You can use the one-click role switcher on the landing page/navbar or log in manually with the seeded demo credentials:
 
-## 📊 Database Schema Highlights
-
-The database is powered by `sql.js` (WebAssembly SQLite) to ensure cross-platform Node.js compatibility without native binary dependencies:
-
-- `users` (id, email, password_hash, role, first_name, last_name, department, designation, learning_hours)
-- `competencies` (id, name, category, description, target_score)
-- `trainee_competencies` (user_id, competency_id, current_score, proficiency_level)
-- `skill_gaps` (user_id, competency_id, target_score, current_score, gap_score, status)
-- `courses` (id, title, category, level, duration_hours, trainer_id, competency_id, rating)
-- `lessons` (id, course_id, module_id, title, duration_mins, content_body, is_completed)
-- `assessments` (id, title, category, time_limit_mins, passing_score, competency_id)
-- `certificates` (id, user_id, course_id, certificate_number, issue_date)
-
----
-
-## 🏆 SIH26075 Alignment Matrix
-
-| SIH26075 Feature Requirement | Implemented Velora Solution |
-| :--- | :--- |
-| **MoES Competency Mapping** | 45+ Domain competencies categorized across NWP, Radar, Satellite, Oceanography |
-| **Skill Gap Identification** | Automated algorithm calculating gap score, severity badge, & target deficit |
-| **Personalized Recommendations** | Rule-based recommendation engine matching skill gaps to courses & trainers |
-| **Interactive Learning** | Micro-lessons, live classroom with interactive polls & real-time chat, personal notes |
-| **Institutional Analytics** | Executive dashboard with Recharts readiness index & CSV export |
-
----
-*Built with ❤️ for Smart India Hackathon 2026 • Ministry of Earth Sciences / IMD*
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Trainee** | `trainee@velora.demo` | `Demo@123` |
+| **Trainer** | `trainer@velora.demo` | `Demo@123` |
+| **Admin** | `admin@velora.demo` | `Demo@123` |
